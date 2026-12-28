@@ -4,7 +4,8 @@ PAI Project 3 uses PyTorch to classify 8×8 handwritten digits, Optuna to tune l
 
 The dataset contains 1,797 images. The model has one hidden layer with ReLU activation. Five trials are evaluated on validation data before the final model is trained and evaluated on test data.
 
-## Run
+
+## Run Requirements First
 
 ```sh
 python -m pip install -r requirements.txt
