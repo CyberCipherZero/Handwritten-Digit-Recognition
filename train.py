@@ -10,7 +10,6 @@ from model import build_model, accuracy
 torch.set_num_threads(1)
 X_train, X_val, X_test, y_train, y_val, y_test = load_data()
 
-
 def train(hidden_size, learning_rate, X, y):
     torch.manual_seed(42)
     model = build_model(hidden_size)
@@ -28,7 +27,6 @@ def train(hidden_size, learning_rate, X, y):
             total_loss += loss.item() * len(labels)
         mlflow.log_metric('training_loss', total_loss / len(y), step=epoch + 1)
     return model
-
 
 def objective(trial):
     hidden_size = trial.suggest_categorical('hidden_size', [16, 32, 64])
